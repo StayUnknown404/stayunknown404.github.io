@@ -1091,6 +1091,28 @@ html,body{background:#f5f9ff!important;color:#05070b!important}
 @media(max-width:600px){#su-image-lightbox{padding:60px 0 70px}#su-image-lightbox .su-lightbox-slide{padding:0 6px}}
 </style>
 
+
+<style id="su-shop-scroll-filter-card-final-fix">
+/* Keep the shop in normal document flow so the page scrolls vertically on iPhone. */
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+#shop-view,#shop-view.view-shell,#shop-view .shop-view,#shop-view .shop-view-inner{position:relative!important;height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;touch-action:pan-y pinch-zoom!important;-webkit-overflow-scrolling:touch!important}
+#shop-grid,#shop-grid *{touch-action:pan-y pinch-zoom!important}
+#shop-grid .product-visual,#shop-grid .product-visual img{touch-action:pan-y pinch-zoom!important;-webkit-user-drag:none!important;user-select:none!important}
+#shop-view .category-bar{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:nowrap!important;overflow:visible!important;padding:0!important;margin:0 0 12px!important}
+#su-shop-filter{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:44px!important;padding:10px 38px 10px 14px!important;border:1px solid #cbd8e7!important;border-radius:999px!important;background:#fff!important;color:#05070b!important;font-size:10px!important;font-weight:800!important;letter-spacing:.6px!important;appearance:auto!important;-webkit-appearance:menulist!important}
+.su-filter-label{flex:0 0 auto!important;font-size:9px!important;letter-spacing:1.5px!important;font-weight:900!important;color:#647184!important}
+#shop-view .su-shop-controls{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;flex-wrap:nowrap!important;margin:0 0 18px!important}
+#shop-view #su-shop-sort{flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:44px!important;padding:10px 14px!important;border-radius:999px!important;appearance:auto!important;-webkit-appearance:menulist!important}
+#shop-grid.shop-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;touch-action:pan-y pinch-zoom!important}
+#shop-grid>.catalog-card{min-width:0!important}
+/* Portrait product cards: rounded-rectangle playing-card silhouette, never pill/oval. */
+#product-options-modal .related-product-list,#product-options-modal .recently-viewed-list{align-items:stretch!important}
+#product-options-modal .related-product-btn,#product-options-modal .recent-product-btn{border-radius:16px!important;min-height:0!important;height:auto!important;overflow:hidden!important;flex:0 0 clamp(150px,44vw,205px)!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;padding:0!important;white-space:normal!important;aspect-ratio:auto!important}
+#product-options-modal .related-product-btn .su-rec-image,#product-options-modal .recent-product-btn .su-rec-image{border-radius:0!important;flex:0 0 auto!important}
+@media(min-width:760px){#shop-grid.shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:1100px){#shop-grid.shop-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+</style>
+
 </head>
 <body class="intro-active">
 
@@ -1687,12 +1709,11 @@ html,body{background:#f5f9ff!important;color:#05070b!important}
   document.getElementById('account-page-back').addEventListener('click', closeAccountPage);
 
   function renderCategoryButtons(container, active='All'){
-    container.innerHTML = categories.map(cat =>
-      `<button class="category-chip${cat===active?' active':''}" data-category="${escapeHTML(cat)}">${escapeHTML(cat)}</button>`
-    ).join('');
-    container.querySelectorAll('[data-category]').forEach(btn =>
-      btn.addEventListener('click', () => showShop(btn.dataset.category))
-    );
+    if(!container)return;
+    const selected=categories.includes(active)?active:'All';
+    container.innerHTML = `<label class="su-filter-label" for="su-shop-filter">FILTER</label><select id="su-shop-filter" aria-label="Filter products by category">${categories.map(cat=>`<option value="${escapeHTML(cat)}"${cat===selected?' selected':''}>${escapeHTML(cat==='All'?'ALL CATEGORIES':cat)}</option>`).join('')}</select>`;
+    const filter=container.querySelector('#su-shop-filter');
+    filter.addEventListener('change',()=>showShop(filter.value));
   }
 
   renderCategoryButtons(document.getElementById('shop-category-bar'));
@@ -1742,6 +1763,7 @@ html,body{background:#f5f9ff!important;color:#05070b!important}
     if(shopSortMode==='price-high')list.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
     if(shopSortMode==='name')list.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
     const sort=document.getElementById('su-shop-sort');if(sort)sort.value=shopSortMode;
+    const filter=document.getElementById('su-shop-filter');if(filter)filter.value=category;
     document.getElementById('shop-count').textContent = `${list.length} PRODUCTS · ${category.toUpperCase()}`;
     grid.innerHTML = list.length ? list.map(p => cardMarkup(p)).join('') : '<div class="no-products">NO PRODUCTS FOUND</div>';
     document.querySelectorAll('#shop-category-bar .category-chip').forEach(b => b.classList.toggle('active', b.dataset.category === category));
