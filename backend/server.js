@@ -779,6 +779,10 @@ async function createPendingOrder({
   name,
   address,
   note,
+  fulfilmentMethod = "",
+  pickupOption = "",
+  alternativeContact = "",
+  deliveryNotes = "",
   items,
   total
 }) {
@@ -805,9 +809,19 @@ async function createPendingOrder({
       email: email || "",
       phone: phone || "",
       address: address || "",
-      note: note || ""
+      note: note || "",
+      fulfilmentMethod: fulfilmentMethod || "",
+      pickupOption: pickupOption || "",
+      alternativeContact: alternativeContact || "",
+      deliveryNotes: deliveryNotes || ""
     },
 
+    fulfilmentMethod: fulfilmentMethod || "",
+    pickupOption: pickupOption || "",
+    alternativeContact: alternativeContact || "",
+    deliveryNotes: deliveryNotes || "",
+    deliveryStatus: "",
+    fulfilmentStatus: "AWAITING_ARRANGEMENT",
     items,
 
     total,
@@ -819,9 +833,7 @@ async function createPendingOrder({
       new Date().toISOString()
   };
 
-  const doc = await firestore
-    .collection("orders")
-    .add(order);
+  const doc = await firestore.collection("orders").add(order);
 
   return {
     id: doc.id,
@@ -842,6 +854,10 @@ app.post(
         name = "",
         address = "",
         note = "",
+        fulfilmentMethod = "",
+        pickupOption = "",
+        alternativeContact = "",
+        deliveryNotes = "",
         items,
         callbackUrl = "",
         userId = "",
@@ -915,6 +931,16 @@ app.post(
 
       const cleanNote =
         String(note || "").trim();
+      const cleanFulfilmentMethod = String(fulfilmentMethod || "").trim().toLowerCase();
+      const cleanPickupOption = String(pickupOption || "").trim().toLowerCase();
+      const cleanAlternativeContact = String(alternativeContact || "").trim().slice(0, 40);
+      const cleanDeliveryNotes = String(deliveryNotes || "").trim().slice(0, 1000);
+      if (!['pickup', 'delivery'].includes(cleanFulfilmentMethod)) {
+        return res.status(400).json({ error: "Choose pickup or delivery before continuing." });
+      }
+      if (cleanFulfilmentMethod === 'pickup' && !['tasued-school-gate', 'park-pickup', 'agreed-meetup'].includes(cleanPickupOption)) {
+        return res.status(400).json({ error: "Choose a valid pickup arrangement." });
+      }
 
       const cleanUserId =
         String(userId || "").trim();
@@ -933,6 +959,10 @@ app.post(
         address: cleanAddress,
 
         note: cleanNote,
+        fulfilmentMethod: cleanFulfilmentMethod,
+        pickupOption: cleanPickupOption,
+        alternativeContact: cleanAlternativeContact,
+        deliveryNotes: cleanDeliveryNotes,
 
         userId: cleanUserId,
 
@@ -959,6 +989,10 @@ app.post(
         name: cleanName,
         address: cleanAddress,
         note: cleanNote,
+        fulfilmentMethod: cleanFulfilmentMethod,
+        pickupOption: cleanPickupOption,
+        alternativeContact: cleanAlternativeContact,
+        deliveryNotes: cleanDeliveryNotes,
         items: trustedItems,
         total,
         promo: appliedPromo
@@ -1183,6 +1217,52 @@ async function decrementInventoryForOrder(firestore, items){
 }
 
 /*
+  Assign a customer-facing order number and an all-time successful-order
+  ordinal exactly once. Both counters and the order update are atomic.
+  Daily numbering uses the Africa/Lagos calendar date.
+*/
+async function assignSuccessfulOrderIdentity(firestore, orderRef) {
+  const orderCounterRef = firestore.collection("systemCounters").doc("successfulOrders");
+  const now = new Date();
+  const dateKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(now).replaceAll("-", "");
+  const dailyCounterRef = firestore.collection("dailyOrderCounters").doc(dateKey);
+  // Seed counters from already-paid legacy orders only on first use.
+  const [allCounterSeed, dailyCounterSeed] = await Promise.all([orderCounterRef.get(), dailyCounterRef.get()]);
+  let legacyAllTime = 0;
+  let legacyToday = 0;
+  if (!allCounterSeed.exists || !dailyCounterSeed.exists) {
+    const legacyPaidSnapshot = await firestore.collection("orders").get();
+    const legacyPaidOrders = legacyPaidSnapshot.docs.filter(doc => {
+      const data = doc.data() || {};
+      return doc.id !== orderRef.id && ["PAID", "PROCESSING", "SHIPPED", "DELIVERED"].includes(String(data.paymentStatus || "").toUpperCase());
+    });
+    legacyAllTime = legacyPaidOrders.length;
+    legacyToday = legacyPaidOrders.filter(doc => {
+      const data = doc.data() || {};
+      const stamp = data.paidAt || data.createdAt || "";
+      if (!stamp) return false;
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(stamp)).replaceAll("-", "") === dateKey;
+    }).length;
+  }
+  return firestore.runTransaction(async tx => {
+    const [orderSnap, allSnap, dailySnap] = await Promise.all([tx.get(orderRef), tx.get(orderCounterRef), tx.get(dailyCounterRef)]);
+    if (!orderSnap.exists) throw new Error("Cannot number an order that does not exist.");
+    const existing = orderSnap.data() || {};
+    if (existing.successfulOrderOrdinal && existing.orderNumber && String(existing.orderNumber).startsWith("SU-")) {
+      return { orderNumber: existing.orderNumber, successfulOrderOrdinal: Number(existing.successfulOrderOrdinal), dailyOrderSequence: Number(existing.dailyOrderSequence || 0), milestone: Number(existing.successfulOrderOrdinal) };
+    }
+    const allTime = (allSnap.exists ? Number(allSnap.data()?.count || 0) : legacyAllTime) + 1;
+    const daily = (dailySnap.exists ? Number(dailySnap.data()?.count || 0) : legacyToday) + 1;
+    const orderNumber = `SU-${dateKey}-${String(daily).padStart(4, "0")}`;
+    const timestamp = new Date().toISOString();
+    tx.set(orderCounterRef, { count: allTime, updatedAt: timestamp }, { merge: true });
+    tx.set(dailyCounterRef, { count: daily, date: dateKey, updatedAt: timestamp }, { merge: true });
+    tx.update(orderRef, { orderNumber, successfulOrderOrdinal: allTime, dailyOrderSequence: daily, successfulOrderAt: timestamp, updatedAt: timestamp });
+    return { orderNumber, successfulOrderOrdinal: allTime, dailyOrderSequence: daily, milestone: allTime };
+  });
+}
+
+/*
   Save/update verified payment.
 */
 async function savePaidOrder(
@@ -1330,7 +1410,11 @@ async function savePaidOrder(
       note:
         existingCustomer.note ||
         metadata.note ||
-        ""
+        "",
+      fulfilmentMethod: existingCustomer.fulfilmentMethod || metadata.fulfilmentMethod || "",
+      pickupOption: existingCustomer.pickupOption || metadata.pickupOption || "",
+      alternativeContact: existingCustomer.alternativeContact || metadata.alternativeContact || "",
+      deliveryNotes: existingCustomer.deliveryNotes || metadata.deliveryNotes || ""
     };
 
     if(!existingData.inventoryAdjustedAt){
@@ -1353,6 +1437,12 @@ async function savePaidOrder(
 
       customer:
         updatedCustomer,
+      fulfilmentMethod: existingData.fulfilmentMethod || metadata.fulfilmentMethod || "",
+      pickupOption: existingData.pickupOption || metadata.pickupOption || "",
+      alternativeContact: existingData.alternativeContact || metadata.alternativeContact || "",
+      deliveryNotes: existingData.deliveryNotes || metadata.deliveryNotes || "",
+      deliveryStatus: existingData.deliveryStatus || "PAID",
+      fulfilmentStatus: existingData.fulfilmentStatus || "AWAITING_ARRANGEMENT",
 
       items:
         existingData.items?.length
@@ -1374,12 +1464,12 @@ async function savePaidOrder(
       updates
     );
 
+    const identity = await assignSuccessfulOrderIdentity(firestore, doc.ref);
     const savedOrder = {
       id: doc.id,
-
       ...existingData,
-
-      ...updates
+      ...updates,
+      ...identity
     };
 
     try {
@@ -1445,11 +1535,20 @@ async function savePaidOrder(
       address:
         metadata.address ||
         "",
-
       note:
         metadata.note ||
-        ""
+        "",
+      fulfilmentMethod: metadata.fulfilmentMethod || "",
+      pickupOption: metadata.pickupOption || "",
+      alternativeContact: metadata.alternativeContact || "",
+      deliveryNotes: metadata.deliveryNotes || ""
     },
+    fulfilmentMethod: metadata.fulfilmentMethod || "",
+    pickupOption: metadata.pickupOption || "",
+    alternativeContact: metadata.alternativeContact || "",
+    deliveryNotes: metadata.deliveryNotes || "",
+    deliveryStatus: "PAID",
+    fulfilmentStatus: "AWAITING_ARRANGEMENT",
 
     items,
 
@@ -1470,18 +1569,18 @@ async function savePaidOrder(
       new Date().toISOString()
   };
 
-  const doc =
-    await firestore
-      .collection("orders")
-      .add(order);
+  const docRef = firestore.collection("orders").doc();
+  await docRef.set(order);
+  const identity = await assignSuccessfulOrderIdentity(firestore, docRef);
 
   const savedOrder = {
-    id: doc.id,
-    ...order
+    id: docRef.id,
+    ...order,
+    ...identity
   };
 
   try {
-    await doc.ref.update({
+    await docRef.update({
       confirmationEmailSentAt:
         new Date().toISOString()
     });
@@ -1779,6 +1878,42 @@ app.get(
   }
 );
 
+async function notifyFulfilmentStatus(order, status, note = "") {
+  const value = String(status || "").toUpperCase();
+  const messages = {
+    ARRANGEMENT_CONFIRMED: ["PICKUP / DELIVERY ARRANGEMENT CONFIRMED", "Your STAYUNKNOWN pickup or delivery arrangement has been confirmed."],
+    AWAITING_DELIVERY_PAYMENT: ["DELIVERY PAYMENT REQUIRED", "Your delivery arrangement is ready. Please check your email or contact STAYUNKNOWN for the applicable delivery payment details."],
+    READY_FOR_COLLECTION: ["YOUR ORDER IS READY FOR COLLECTION", "Your STAYUNKNOWN order is ready. Please check your collection arrangement and contact details."],
+    DISPATCHED: ["YOUR ORDER HAS BEEN DISPATCHED", "Your STAYUNKNOWN order has been dispatched."],
+    DELIVERED: ["YOUR ORDER HAS BEEN DELIVERED", "Your STAYUNKNOWN order has been marked as delivered."]
+  };
+  const details = messages[value];
+  if (!details) return;
+  const customer = order?.customer || {};
+  const uid = String(customer.uid || "").trim();
+  const email = String(customer.email || "").trim().toLowerCase();
+  const orderNumber = String(order.orderNumber || order.paymentReference || order.id || "");
+  const cleanNote = String(note || "").trim();
+  const firestore = initFirebase();
+  if (firestore && uid) {
+    await firestore.collection("notifications").add({
+      uid, orderId: String(order.id || ""), orderNumber, title: details[0],
+      message: `${details[1]}${cleanNote ? ` ${cleanNote}` : ""}`,
+      fulfilmentStatus: value, read: false, readAt: null, createdAt: new Date().toISOString()
+    });
+  }
+  if (email) {
+    await sendResendEmail({
+      to: email,
+      subject: `STAYUNKNOWN — ${details[0]} — ${orderNumber}`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;color:#171717;line-height:1.6"><h1>STAYUNKNOWN</h1><h2>${escapeEmailHtml(details[0])}</h2><p>Hello ${escapeEmailHtml(customer.name || "Customer")},</p><p>${escapeEmailHtml(details[1])}</p><p><strong>Order:</strong> ${escapeEmailHtml(orderNumber)}</p>${cleanNote ? `<p>${escapeEmailHtml(cleanNote)}</p>` : ""}<p>Thank you for shopping with STAYUNKNOWN.</p></div>`
+    });
+  }
+  if (uid) {
+    await sendPushNotification({ uid, title: details[0], body: details[1], data: { type: "order", orderId: String(order.id || ""), orderNumber } }).catch(error => console.error("Fulfilment push error:", error));
+  }
+}
+
 app.patch(
   "/api/admin/orders/:orderId/delivery",
   requireAdmin,
@@ -1844,6 +1979,7 @@ app.patch(
       const existing =
         orderSnap.data() || {};
 
+      const previousFulfilmentStatus = String(existing.fulfilmentStatus || "AWAITING_ARRANGEMENT").trim().toUpperCase();
       const previousStatus = String(
         existing.deliveryStatus ||
         existing.delivery?.status ||
@@ -1853,6 +1989,16 @@ app.patch(
 
       const now =
         new Date().toISOString();
+
+      const allowedFulfilmentStatuses = [
+        "AWAITING_ARRANGEMENT", "ARRANGEMENT_CONFIRMED",
+        "AWAITING_DELIVERY_PAYMENT", "READY_FOR_COLLECTION",
+        "DISPATCHED", "DELIVERED"
+      ];
+      const fulfilmentStatus = String(body.fulfilmentStatus || "AWAITING_ARRANGEMENT").trim().toUpperCase();
+      if (!allowedFulfilmentStatuses.includes(fulfilmentStatus)) {
+        return res.status(400).json({ error: "Invalid pickup or arrangement status." });
+      }
 
       const delivery = {
         status:
@@ -1897,6 +2043,7 @@ app.patch(
 
       await orderRef.update({
         deliveryStatus,
+        fulfilmentStatus,
         delivery,
         estimatedDelivery: delivery.estimatedDelivery,
         courier: delivery.courier,
@@ -1909,6 +2056,7 @@ app.patch(
         id: orderSnap.id,
         ...existing,
         deliveryStatus,
+        fulfilmentStatus,
         delivery,
         estimatedDelivery: delivery.estimatedDelivery,
         courier: delivery.courier,
@@ -1916,6 +2064,11 @@ app.patch(
         deliveryNote: delivery.note,
         updatedAt: now
       };
+
+      if (fulfilmentStatus !== previousFulfilmentStatus) {
+        try { await notifyFulfilmentStatus(updatedOrder, fulfilmentStatus, delivery.note); }
+        catch (notificationError) { console.error("Fulfilment notification error:", notificationError); }
+      }
 
       if (deliveryStatus !== previousStatus &&
           ["PROCESSING", "SHIPPED", "DELIVERED"].includes(deliveryStatus)) {
