@@ -2224,19 +2224,6 @@ app.post(
   }
 );
 
-/*
-  Start server.
-*/
-app.listen(
-  PORT,
-  () => {
-    console.log(
-      `STAYUNKNOWN backend running on port ${PORT}`
-    );
-  }
-);
-
-
 
 async function findUserUidByEmail(email){
   const clean=String(email||'').trim().toLowerCase();
@@ -2657,10 +2644,23 @@ app.get('/api/collections', async (_req,res)=>{
       const explicit=await getPublicCollectionDocs();
       const map=new Map();
       for(const c of explicit){
-        const key=String(c.name||'').trim().toLowerCase();
+        const key=String(c.name||'').trim().toLocaleLowerCase();
         if(!key)continue;
         const productIds=Array.isArray(c.productIds)?c.productIds.map(String).filter(Boolean):[];
         map.set(key,{...c,productIds,productCount:Number.isFinite(Number(c.productCount))?Number(c.productCount):productIds.length});
+      }
+      // Also derive collection entries from product documents. This keeps a collection
+      // discoverable when products were assigned by their collection field before the
+      // dedicated collection document existed (or if metadata temporarily fails).
+      const publicProducts=await getMergedProducts();
+      for(const product of publicProducts){
+        const name=String(product.collection||'').trim();
+        if(!name)continue;
+        const key=name.toLocaleLowerCase();
+        if(!map.has(key))map.set(key,{id:`derived-${encodeURIComponent(name)}`,name,title:name,description:'',image:'',imageUrl:'',productIds:[],productCount:0,hidden:false,limited:false,order:9999});
+        const entry=map.get(key);
+        if(product.id&&!entry.productIds.includes(String(product.id)))entry.productIds.push(String(product.id));
+        entry.productCount=entry.productIds.length;
       }
       const list=[...map.values()].filter(c=>c&&!c.hidden&&String(c.name||'').trim()).sort((a,b)=>Number(a.order||0)-Number(b.order||0)||String(a.name).localeCompare(String(b.name)));
       publicCollectionsCache=list;publicCollectionsCacheAt=Date.now();
@@ -2728,3 +2728,10 @@ app.delete('/api/admin/collections/:id', authenticate, async (req,res)=>{
     invalidateCatalogCaches();res.json({ok:true});
   }catch(e){console.error('Delete collection error:',e);res.status(500).json({error:'Unable to delete collection.'})}
 });
+
+/* Start only after every route and middleware has been registered. */
+const server = app.listen(Number(PORT), '0.0.0.0', () => {
+  console.log(`STAYUNKNOWN backend running on 0.0.0.0:${PORT}`);
+});
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 66000;
