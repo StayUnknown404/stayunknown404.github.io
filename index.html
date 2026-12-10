@@ -954,6 +954,53 @@ body{background:var(--su-paper)!important;color:var(--su-ink)!important}
 .admin-overview-hero{padding:24px 22px;margin:0 0 16px;border-radius:18px;background:linear-gradient(135deg,#171717,#41413d);color:#fff}.admin-overview-kicker{font-size:9px;letter-spacing:.17em;text-transform:uppercase;opacity:.7}.admin-overview-hero h2{font-size:clamp(26px,5vw,42px);letter-spacing:-.055em;margin:10px 0 4px}.admin-overview-hero p{font-size:12px;color:#ddd;margin:0}.admin-milestone-card{margin-top:16px;padding:20px;border:1px solid #e7e7e3;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.04)}.admin-milestone-card h3{font-size:20px;letter-spacing:-.04em;margin:8px 0}.admin-milestone-card p{font-size:11px;color:#777}.admin-milestone-track{height:7px;background:#ededeb;border-radius:99px;overflow:hidden;margin-top:16px}.admin-milestone-track span{display:block;height:100%;background:#171717;border-radius:99px;transition:width .35s ease}.admin-sales-chart{margin-top:16px;padding:20px;border:1px solid #e7e7e3;border-radius:16px;background:#fff}.admin-sales-chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.admin-sales-chart-head h3{font-size:19px;letter-spacing:-.04em;margin:6px 0}.admin-sales-chart-head>span{font-size:9px;color:#777;letter-spacing:.1em}.admin-sales-bars{height:150px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:end;margin-top:16px}.admin-sales-day{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}.admin-sales-bar-track{height:105px;width:100%;display:flex;align-items:flex-end;background:#f3f3f0;border-radius:7px;overflow:hidden}.admin-sales-bar-track span{display:block;width:100%;min-height:0;background:#202020;border-radius:7px 7px 0 0}.admin-sales-day strong{font-size:10px}.admin-sales-day small{font-size:9px;color:#777}.admin-sales-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;margin-top:14px;padding-top:13px;font-size:9px;letter-spacing:.12em}.admin-sales-total strong{font-size:15px;letter-spacing:0}.menu-nav-item span:last-child,.drawer-socials a{font-variant-emoji:text;text-decoration:none}.menu-nav-item span:last-child{font-family:Arial,sans-serif;font-size:17px;color:#777;background:none;filter:grayscale(1)}.menu-nav-item{border-color:transparent!important}.menu-nav-item:focus-visible,.menu-nav-item:hover{color:#555!important}
 
 </style>
+
+<style id="stayunknown-warm-collector-system">
+:root{--su-ink:#29251f;--su-paper:#f3efe7;--su-white:#fbf9f4;--su-muted:#81796e;--su-line:#ded7cb;--su-accent:#a58c6c;--bg:#f3efe7;--panel:#fbf9f4;--text:#29251f;--muted:#81796e;--line:#ded7cb}
+html,body{background:#f3efe7!important;color:#29251f!important}
+.nav{background:rgba(248,245,238,.94)!important;border-bottom:1px solid #ded7cb!important;color:#29251f!important}
+.logo,.nav a,.nav button,.nav .icon-btn,.menu-nav-links,.close-drawer{color:#29251f!important}
+#side-drawer,#cart-panel,#search-panel,#wishlist-panel{background:#f8f5ee!important;color:#29251f!important;border-color:#ded7cb!important}
+.hero,.section,.shop-view,.collection-view,.about,.contact,footer{background:transparent!important;color:#29251f!important}
+.section-head,.contact,footer,.shop-view-top,.collection-view-top{border-color:#ded7cb!important}
+/* Product cards are styled like collectible archive cards, not generic shop tiles. */
+.catalog-card{position:relative!important;display:flex!important;flex-direction:column!important;background:#fbf9f4!important;border:1px solid #d8d0c3!important;border-radius:3px!important;overflow:hidden!important;box-shadow:0 8px 24px rgba(56,45,31,.07)!important;padding:7px!important}
+.catalog-card:before{content:"STAYUNKNOWN  /  ARCHIVE EDITION";display:block;order:0;padding:7px 8px 9px;border-bottom:1px solid #e4ddd1;color:#8a7b67;font-size:8px;font-weight:800;letter-spacing:.16em}
+.catalog-card .product-visual{order:1!important;position:relative!important;height:clamp(190px,29vw,330px)!important;min-height:0!important;background:linear-gradient(145deg,#e9e2d6,#d8d0c3)!important;color:#827969!important;border:0!important;display:grid!important;place-items:center!important;overflow:hidden!important;font:clamp(25px,5vw,54px) Anton,sans-serif!important;letter-spacing:.05em!important}
+.catalog-card .product-visual img{width:100%!important;height:100%!important;object-fit:cover!important;transition:transform .55s cubic-bezier(.2,.7,.2,1)!important}
+.catalog-card:hover .product-visual img{transform:scale(1.035)}
+.catalog-card .catalog-info{order:3!important;display:grid!important;grid-template-columns:1fr auto!important;gap:5px 8px!important;padding:12px 9px 9px!important;background:transparent!important}
+.catalog-card .catalog-name{grid-column:1/-1!important;font-size:clamp(11px,1.5vw,14px)!important;line-height:1.25!important;letter-spacing:.015em!important;color:#29251f!important}
+.catalog-card .catalog-meta{grid-column:1/-1!important;font-size:9px!important;letter-spacing:.13em!important;color:#8a8175!important}
+.catalog-card .catalog-price{grid-column:1/-1!important;font-size:12px!important;font-weight:700!important;color:#4b443a!important;margin-top:3px!important}
+.catalog-card .add-cart{grid-column:1/-1!important;margin-top:7px!important;min-height:39px!important;border-radius:2px!important;background:#29251f!important;color:#fbf9f4!important;border:1px solid #29251f!important;font-size:9px!important;letter-spacing:.14em!important}
+.catalog-card .tag{z-index:3!important;top:43px!important;left:13px!important;background:#f8f5ee!important;color:#29251f!important;border:1px solid #cfc4b4!important;font-size:8px!important;letter-spacing:.14em!important;padding:7px 9px!important}
+.catalog-card .wishlist-btn{z-index:4!important;top:43px!important;right:13px!important;width:34px!important;height:34px!important;border:1px solid rgba(41,37,31,.35)!important;border-radius:50%!important;background:rgba(248,245,238,.9)!important;color:#29251f!important;font-size:20px!important}
+/* Pill-like filters and softer controls replace the hard rectangular filter strip. */
+.category-chip{border:1px solid #d8d0c3!important;border-radius:999px!important;background:#fbf9f4!important;color:#554d42!important;padding:11px 17px!important;font-size:9px!important;letter-spacing:.1em!important;transition:background .2s,color .2s,border-color .2s!important}
+.category-chip.active,.category-chip:hover{background:#29251f!important;color:#fbf9f4!important;border-color:#29251f!important}
+.btn,.back-btn,.checkout-btn,.checkout-submit,.add-cart,.product-options-add,.collection-view-btn{border-radius:2px!important;letter-spacing:.12em!important}
+.back-btn{background:transparent!important;color:#29251f!important;border:1px solid #cfc6b8!important}
+/* Collection cards follow the same warm editorial direction. */
+.collection-card,.all-collections-grid .collection-card{background:#fbf9f4!important;color:#29251f!important;border:1px solid #d8d0c3!important;border-radius:3px!important;box-shadow:0 8px 24px rgba(56,45,31,.06)!important}
+.collection-card-media,.collection-page-art{background:linear-gradient(145deg,#e9e2d6,#d8d0c3)!important}
+.collection-card-fallback{color:#746958!important}
+.collection-card-copy{background:#fbf9f4!important;border-color:#e4ddd1!important}
+.collection-card-kicker,.collection-card-meta{color:#8a7b67!important}
+.collection-card-name{color:#29251f!important}
+.collection-view-btn{background:#29251f!important;color:#fbf9f4!important;border:0!important}
+.collection-product-grid .catalog-card{min-width:0}
+.collection-empty-state,.collection-menu-empty,.no-products{color:#81796e!important;background:#fbf9f4!important;border-color:#ded7cb!important}
+/* Warm surfaces across checkout, account and admin while retaining readable contrast. */
+#account-page,.account-page-card,#account-subpage,.checkout-modal,.checkout-header,.checkout-summary,.order-confirm-card,.order-detail-card,.orders-card,.notifications-card,.account-dashboard-card,.account-subpage-card,.account-page-head,.account-dashboard-card,.account-subpage-head,.admin-stat,.admin-list-row,.admin-ticket,.admin-editor-page .admin-product-editor{background:#fbf9f4!important;color:#29251f!important;border-color:#ded7cb!important}
+.auth-input,.checkout-input,.checkout-textarea,.search-wrap input,.admin-editor-page input,.admin-editor-page textarea,.admin-editor-page select{background:#fffdf9!important;color:#29251f!important;border:1px solid #d8d0c3!important}
+.admin-dashboard-grid>[data-admin-action]{background:linear-gradient(145deg,#fffdf9,#eee8dc)!important;color:#29251f!important;border-color:#ded7cb!important}
+.su-cookie-consent{background:#fbf9f4!important;color:#29251f!important;border-color:#ded7cb!important}
+.checkout-delivery-disclaimer{background:#f1ece2!important;border-color:#ded7cb!important}
+@media(max-width:600px){.catalog-card{padding:5px!important}.catalog-card .product-visual{height:clamp(175px,54vw,245px)!important}.catalog-card .catalog-info{padding:10px 7px 8px!important}.category-chip{padding:10px 14px!important}.collection-slide{height:410px!important}.collection-card{height:410px!important;min-height:410px!important}.collection-card-media{height:250px!important;min-height:250px!important;flex-basis:250px!important}}
+@media(prefers-reduced-motion:reduce){.catalog-card .product-visual img,.category-chip{transition:none!important}}
+</style>
+
 </head>
 <body class="intro-active">
 
@@ -1713,7 +1760,7 @@ body{background:var(--su-paper)!important;color:var(--su-ink)!important}
       // separate request and must never be allowed to block Shop/Search.
       liveCatalogLoaded=true;
       if(!shopView.classList.contains('is-hidden'))renderShop();
-      if(typeof window.loadStayUnknownCollections==='function') void window.loadStayUnknownCollections({force:false});
+      if(typeof window.loadStayUnknownCollections==='function') void window.loadStayUnknownCollections({force:true});
       return true;
     }catch(e){
       console.warn('Live catalogue unavailable:',e);
@@ -3807,11 +3854,6 @@ onAuthStateChanged(auth, updateAccountUI);
     }));
     requestAnimationFrame(()=>{
       updateCollections(0,false);
-      if(stayUnknownCollections.length && !collectionsTrack.querySelector('.collection-card')){
-        collectionsTrack.innerHTML=stayUnknownCollections.map(c=>`<div class="collection-slide"><article class="collection-card" data-collection-id="${escapeHTML(c.id)}" style="display:flex!important;visibility:visible!important;opacity:1!important;flex-direction:column!important;"><div class="collection-card-media" style="display:grid!important;place-items:center!important;min-height:270px!important;background:#171717!important"><div class="collection-card-fallback" style="display:grid!important;place-items:center!important;width:100%!important;height:100%!important;color:#fff!important">${escapeHTML(c.name)}</div></div><div class="collection-card-copy" style="display:flex!important;visibility:visible!important;opacity:1!important"><h3 class="collection-card-name">${escapeHTML(c.name)}</h3><button class="collection-view-btn" type="button" data-view-collection="${escapeHTML(c.id)}">VIEW COLLECTION</button></div></article></div>`).join('');
-        collectionsTrack.querySelectorAll('[data-view-collection]').forEach(btn=>btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openCollectionPage(btn.dataset.viewCollection)}));
-        collectionsTrack.querySelectorAll('[data-collection-id]').forEach(card=>card.addEventListener('click',e=>{if(!e.target.closest('button'))openCollectionPage(card.dataset.collectionId)}));
-      }
       startCollectionTimer();
     });
     renderCollectionMenu();
@@ -3873,7 +3915,7 @@ onAuthStateChanged(auth, updateAccountUI);
     const cacheKey='su_collections_cache_v1',cacheTtl=5*60*1000;
     let cached=null;try{cached=JSON.parse(localStorage.getItem(cacheKey)||'null')}catch(_){}
     if(cached&&Array.isArray(cached.items)&&cached.items.length&&!stayUnknownCollections.length){stayUnknownCollections=cached.items;renderCollectionsUI();}
-    if(!force&&cached&&Array.isArray(cached.items)&&Date.now()-Number(cached.savedAt||0)<cacheTtl){stayUnknownCollections=cached.items;renderCollectionsUI();return stayUnknownCollections}
+    if(!force&&cached&&Array.isArray(cached.items)&&Date.now()-Number(cached.savedAt||0)<cacheTtl){stayUnknownCollections=cached.items;renderCollectionsUI();/* keep rendering cached data, then refresh it in the background below */}
     const localDerived=(()=>{try{return deriveCollectionsFromProducts()}catch(_){return []}})();
     if(localDerived.length&&!stayUnknownCollections.length){stayUnknownCollections=localDerived;renderCollectionsUI();}
     collectionsLoadPromise=(async()=>{
@@ -3885,10 +3927,25 @@ onAuthStateChanged(auth, updateAccountUI);
         const data=await response.json();
         if(!response.ok||!Array.isArray(data.collections))throw new Error(data.error||'Unable to load collections.');
         const remote=data.collections.map((c,i)=>normalizeStayUnknownCollection(c,i)).filter(c=>c.name&&!c.hidden);
-        stayUnknownCollections=remote;
-        try{localStorage.setItem(cacheKey,JSON.stringify({items:remote,savedAt:Date.now()}))}catch(_){}
+        // Collections created by assigning a collection name directly to products
+        // remain discoverable even if the explicit collection metadata read is empty.
+        const derived=deriveCollectionsFromProducts();
+        const byName=new Map(remote.map(c=>[c.name.trim().toLocaleLowerCase(),c]));
+        for(const item of derived){
+          const key=item.name.trim().toLocaleLowerCase();
+          if(!byName.has(key))byName.set(key,item);
+          else{
+            const current=byName.get(key);
+            const ids=new Set([...(current.productIds||[]),...(item.productIds||[])]);
+            current.productIds=[...ids];
+            current.productCount=Math.max(Number(current.productCount||0),ids.size);
+          }
+        }
+        const combined=[...byName.values()].filter(c=>c.name&&!c.hidden).sort((a,b)=>Number(a.order||0)-Number(b.order||0)||a.name.localeCompare(b.name));
+        stayUnknownCollections=combined;
+        try{localStorage.setItem(cacheKey,JSON.stringify({items:combined,savedAt:Date.now()}))}catch(_){}
         renderCollectionsUI();
-        return remote;
+        return combined;
       }catch(error){
         console.warn('Collections load failed:',error);
         if(!stayUnknownCollections.length&&localDerived.length){stayUnknownCollections=localDerived;renderCollectionsUI();}
@@ -3908,8 +3965,16 @@ onAuthStateChanged(auth, updateAccountUI);
     shopView.style.display='none';collectionView.style.display='';collectionView.classList.remove('is-hidden');collectionView.setAttribute('aria-hidden','false');
     collectionTitle.textContent=c.name;
     const ids=new Set(Array.isArray(c.productIds)?c.productIds.map(String):[]);
+    const collectionName=String(c.name||'').trim().toLocaleLowerCase();
     const productList=Array.isArray(products)?products:(products&&Array.isArray(products.products)?products.products:[]);
-    const list=productList.filter(p=>(ids.size?ids.has(String(p.id)):String(p.collection||'').trim().toLowerCase()===String(c.name||'').trim().toLowerCase())&&!isHiddenProduct(p));
+    // Admin assignment IDs and the product's collection field are both valid links.
+    // A stale/non-empty ID list must never suppress products carrying the matching collection name.
+    const list=productList.filter(p=>{
+      if(isHiddenProduct(p))return false;
+      const assigned=ids.has(String(p.id));
+      const named=String(p.collection||'').trim().toLocaleLowerCase()===collectionName;
+      return assigned||named;
+    });
     collectionContent.innerHTML=`<div class="collection-page-hero"><div class="collection-page-art">${c.image?`<img src="${escapeHTML(c.image)}" alt="${escapeHTML(c.name)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="collection-card-fallback">${escapeHTML(c.name)}</div>`}</div><div class="collection-page-copy"><div class="eyebrow">Collection</div><h2>${escapeHTML(c.name)}</h2><p>${escapeHTML(c.description||'Explore the pieces in this STAYUNKNOWN collection.')}</p></div></div><div class="shop-count">${list.length} PRODUCT${list.length===1?'':'S'}</div><div class="collection-product-grid">${list.length?list.map(p=>cardMarkup(p)).join(''):'<div class="no-products">NO PRODUCTS IN THIS COLLECTION YET.</div>'}</div>`;
     bindAddButtons(collectionContent);
     window.scrollTo({top:0,behavior:'smooth'});
@@ -3926,8 +3991,8 @@ onAuthStateChanged(auth, updateAccountUI);
     document.querySelector('.hero').style.display='none';
     document.querySelectorAll('body > .section, body > .statement, body > .about, body > .contact, body > footer, body > .home-shop-all').forEach(el=>el.style.display='none');
     shopView.style.display='none';collectionView.style.display='';collectionView.classList.remove('is-hidden');collectionView.setAttribute('aria-hidden','false');collectionTitle.textContent='COLLECTIONS';
-    collectionContent.innerHTML=`<div class="collection-product-grid all-collections-grid">${stayUnknownCollections.map(c=>`<article class="collection-card" data-all-collection-id="${escapeHTML(c.id)}">${c.image?`<div class="collection-card-media"><img src="${escapeHTML(c.image)}" alt="${escapeHTML(c.name)}" loading="lazy" onerror="this.style.display='none'"></div>`:`<div class="collection-card-media"><div class="collection-card-fallback">${escapeHTML(c.name)}</div></div>`}<div class="collection-card-copy"><div class="collection-card-kicker">STAYUNKNOWN COLLECTION</div><h3 class="collection-card-name">${escapeHTML(c.name)}</h3><div class="collection-card-meta">${Number(c.productCount||0)} PIECE${Number(c.productCount||0)===1?'':'S'}</div><button class="collection-view-btn" type="button">VIEW COLLECTION</button></div></article>`).join('')}</div>`;
-    collectionContent.querySelectorAll('[data-all-collection-id]').forEach(el=>el.addEventListener('click',()=>openCollectionPage(el.dataset.allCollectionId)));
+    collectionContent.innerHTML=`<div class="collection-product-grid all-collections-grid">${stayUnknownCollections.map(c=>`<article class="collection-card" data-all-collection-id="${escapeHTML(c.id)}">${c.image?`<div class="collection-card-media"><img src="${escapeHTML(c.image)}" alt="${escapeHTML(c.name)}" loading="lazy" onerror="this.style.display='none'"></div>`:`<div class="collection-card-media"><div class="collection-card-fallback">${escapeHTML(c.name)}</div></div>`}<div class="collection-card-copy"><div class="collection-card-kicker">STAYUNKNOWN COLLECTION</div><h3 class="collection-card-name">${escapeHTML(c.name)}</h3><div class="collection-card-meta">${Number(c.productCount||0)} PIECE${Number(c.productCount||0)===1?'':'S'}</div><button class="collection-view-btn" type="button" data-view-collection="${escapeHTML(c.id)}">VIEW COLLECTION</button></div></article>`).join('')}</div>`;
+    collectionContent.querySelectorAll('[data-all-collection-id],[data-view-collection]').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();openCollectionPage(el.dataset.allCollectionId||el.dataset.viewCollection)}));
     window.scrollTo({top:0,behavior:'smooth'});
     history.replaceState(null,'','#collections');
   }
