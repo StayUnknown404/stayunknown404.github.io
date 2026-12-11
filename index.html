@@ -1113,6 +1113,17 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!impo
 @media(min-width:1100px){#shop-grid.shop-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
 
+
+<style id="su-universal-vertical-image-scroll-fix">
+/* Let the document scroll vertically even when a gesture starts on an image. */
+html,body{overscroll-behavior-y:auto!important}
+img,picture,.product-visual,.product-visual img,.catalog-card img,.collection-card-media,.collection-card-media img,.collection-page-art,.collection-page-art img,.su-rec-image,.su-rec-image img{touch-action:pan-y pinch-zoom!important}
+#collections-home-viewport,.collections-viewport{touch-action:pan-y pinch-zoom!important;overscroll-behavior-y:auto!important}
+/* Product gallery keeps horizontal image navigation through pointer handling while yielding vertical gestures to the page. */
+#product-options-modal .su-gallery-viewport,.su-gallery-viewport{touch-action:pan-y pinch-zoom!important;overscroll-behavior-y:auto!important;overscroll-behavior-x:contain!important}
+#product-options-modal .su-gallery-viewport img{touch-action:pan-y pinch-zoom!important}
+#shop-grid,#shop-grid .product-visual,#shop-grid .product-visual img{touch-action:pan-y pinch-zoom!important}
+</style>
 </head>
 <body class="intro-active">
 
@@ -1998,10 +2009,15 @@ html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!impo
     const dots=[...productGallery.querySelectorAll('.su-gallery-dot')];
     const count=productGallery.querySelector('.su-gallery-count');
     if(!viewport||total<2)return;
-    let index=0,autoTimer=null,resumeTimer=null;
+    let index=0,autoTimer=null,resumeTimer=null,pointerStart=null;
     const update=()=>{index=Math.max(0,Math.min(total-1,Math.round(viewport.scrollLeft/viewport.clientWidth)));dots.forEach((d,i)=>d.classList.toggle('active',i===index));if(count)count.textContent=`${String(index+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`};
     const go=i=>{index=(i+total)%total;viewport.scrollTo({left:index*viewport.clientWidth,behavior:'smooth'});update()};
     const pause=()=>{clearInterval(autoTimer);clearTimeout(resumeTimer);resumeTimer=setTimeout(start,6500)};
+    // Preserve horizontal gallery swipes without blocking vertical page scrolling.
+    viewport.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;pointerStart={x:e.clientX,y:e.clientY,left:viewport.scrollLeft,id:e.pointerId};pause();},{passive:true});
+    viewport.addEventListener('pointermove',e=>{if(!pointerStart||pointerStart.id!==e.pointerId)return;const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;if(Math.abs(dx)>Math.abs(dy)*1.15&&Math.abs(dx)>8){viewport.scrollLeft=pointerStart.left-dx;}},{passive:true});
+    const endPointer=e=>{if(!pointerStart||pointerStart.id!==e.pointerId)return;const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;pointerStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.15)go(Math.round(viewport.scrollLeft/Math.max(1,viewport.clientWidth)));else update();};
+    viewport.addEventListener('pointerup',endPointer,{passive:true});viewport.addEventListener('pointercancel',()=>{pointerStart=null;update();},{passive:true});
     const start=()=>{clearInterval(autoTimer);if(!document.hidden&&total>1)autoTimer=setInterval(()=>go(index+1),4200)};
     dots.forEach(d=>d.addEventListener('click',()=>{go(Number(d.dataset.galleryIndex));pause()}));
     viewport.addEventListener('scroll',()=>{update();pause()},{passive:true});
@@ -3896,7 +3912,7 @@ onAuthStateChanged(auth, updateAccountUI);
 
   /* ---------- COLLECTIONS ---------- */
   let stayUnknownCollections=[];
-  let collectionIndex=0,collectionTimer=null,collectionsLoadPromise=null;
+  let collectionIndex=0,collectionTimer=null,collectionsLoadPromise=null,collectionsForcePending=false;
   const collectionsTrack=document.getElementById('collections-home-track');
   const collectionsDots=document.getElementById('collections-home-dots');
   const collectionsViewport=document.getElementById('collections-home-viewport');
@@ -4058,7 +4074,7 @@ onAuthStateChanged(auth, updateAccountUI);
 
   async function loadStayUnknownCollections(options={}){
     const force=Boolean(options.force);
-    if(collectionsLoadPromise)return collectionsLoadPromise;
+    if(collectionsLoadPromise){if(force)collectionsForcePending=true;return collectionsLoadPromise;}
     const cacheKey='su_collections_cache_v1',cacheTtl=5*60*1000;
     let cached=null;try{cached=JSON.parse(localStorage.getItem(cacheKey)||'null')}catch(_){}
     if(cached&&Array.isArray(cached.items)&&cached.items.length&&!stayUnknownCollections.length){stayUnknownCollections=cached.items;renderCollectionsUI();}
@@ -4098,7 +4114,10 @@ onAuthStateChanged(auth, updateAccountUI);
         if(!stayUnknownCollections.length&&localDerived.length){stayUnknownCollections=localDerived;renderCollectionsUI();}
         return stayUnknownCollections;
       }finally{clearTimeout(timer);}
-    })().finally(()=>{collectionsLoadPromise=null});
+    })().finally(()=>{
+      collectionsLoadPromise=null;
+      if(collectionsForcePending){collectionsForcePending=false;queueMicrotask(()=>{void loadStayUnknownCollections({force:true}).catch(error=>console.warn('Queued collections refresh failed:',error));});}
+    });
     return collectionsLoadPromise;
   }
   window.loadStayUnknownCollections=loadStayUnknownCollections;
