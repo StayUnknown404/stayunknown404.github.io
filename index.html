@@ -532,7 +532,7 @@ body{background:#101010}
 /* Keep the account header in the document flow instead of making it float. */
 .account-page-head{position:relative!important;top:auto!important}
 /* Render long sections lazily to reduce first-paint and scrolling work. */
-.section{content-visibility:auto;contain-intrinsic-size:1px 620px}
+.section{content-visibility:visible!important;contain: none!important}
 .catalog-card,.carousel-slide{contain:layout paint}
 .admin-promo-panel{display:grid;gap:10px;padding:4px 0 18px}
 .admin-promo-panel .auth-input{width:100%;box-sizing:border-box}
@@ -1195,6 +1195,42 @@ html,body,#account-page,#account-subpage,#su-info-page,.admin-route-body,.admin-
 #account-page img,.admin-route-body img,.admin-editor-page img,.su-info-copy img{touch-action:pan-y!important}
 @media(max-width:620px){.account-dashboard-card{aspect-ratio:1.35/1!important;min-height:100px!important;padding:14px!important;border-radius:20px!important}.menu-nav-item{padding:8px 2px!important;font-size:22px!important}.su-fulfilment-choice{gap:8px}.su-fulfilment-option{padding:12px;min-height:78px}}
 @media(prefers-reduced-motion:reduce){.su-summary-chevron{transition:none}}
+</style>
+
+
+<style id="stayunknown-account-admin-scroll-repair">
+/* One predictable scroll surface for account and admin routes (especially iOS Safari). */
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+#account-page{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}
+#account-page.open{display:block!important}
+#account-page .account-page-card{width:min(720px,100%)!important;max-width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0 auto!important}
+#account-page #account-modal,#account-page #account-page-content{height:auto!important;max-height:none!important;overflow:visible!important}
+#account-subpage,.account-subpage-body,.admin-dashboard-route,.admin-route-body,.admin-editor-page{position:relative!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;-webkit-overflow-scrolling:auto!important;touch-action:pan-y!important;contain:none!important}
+.admin-route-head{position:relative!important;top:auto!important;z-index:1!important}
+.admin-dashboard-route,.admin-route-body,.admin-editor-page{width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding-bottom:36px!important}
+.admin-dashboard-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;width:100%!important}
+.admin-dashboard-grid>[data-admin-action]{display:flex!important;width:100%!important;min-width:0!important;min-height:76px!important;box-sizing:border-box!important;align-items:center!important;justify-content:space-between!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.admin-route-body>*{max-width:100%;box-sizing:border-box}
+.admin-route-body input,.admin-route-body select,.admin-route-body textarea,.admin-editor-page input,.admin-editor-page select,.admin-editor-page textarea{max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.admin-list,.admin-stat-grid{min-width:0!important;grid-template-columns:minmax(0,1fr)!important}
+.admin-list-row{min-width:0!important;flex-wrap:wrap!important;overflow-wrap:anywhere!important}
+.admin-list-row>*{min-width:0!important;max-width:100%!important}
+.admin-promo-actions{max-width:100%!important;flex-wrap:wrap!important}
+.account-dashboard-shortcuts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:18px 0!important;align-items:stretch!important}
+.account-dashboard-card{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;width:100%!important;min-width:0!important;min-height:112px!important;height:auto!important;aspect-ratio:1.65/1!important;box-sizing:border-box!important;padding:15px!important;border:1px solid var(--su-line,#d8e3f1)!important;border-radius:18px!important;background:#fff!important;color:#080b11!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important;box-shadow:0 6px 18px rgba(20,45,80,.045)!important}
+.account-dashboard-card span{font-size:clamp(13px,3.5vw,17px)!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.account-dashboard-card small{font-size:12px!important;line-height:1.35!important;color:#687487!important}
+#account-page img,.admin-route-body img,.admin-editor-page img{touch-action:pan-y!important;-webkit-user-drag:none!important}
+@media(max-width:620px){
+ #account-page{padding-left:0!important;padding-right:0!important}
+ #account-page .account-page-head{padding:18px!important}
+ #account-page #account-modal{padding:18px!important}
+ .account-dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .account-dashboard-card{min-height:104px!important;aspect-ratio:1.48/1!important;padding:12px!important;border-radius:16px!important}
+ .admin-route-body{padding:12px 0 42px!important}
+ .admin-dashboard-grid{grid-template-columns:minmax(0,1fr)!important}
+ .admin-dashboard-grid>[data-admin-action]{min-height:72px!important;padding:15px!important;font-size:13px!important}
+}
 </style>
 
 </head>
