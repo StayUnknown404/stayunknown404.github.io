@@ -1132,6 +1132,71 @@ img,picture,.product-visual,.product-visual img,.catalog-card img,.collection-ca
 #shop-view .shop-view-inner{width:100%!important;max-width:none!important;margin:0!important}
 @media(max-width:700px){#shop-view>.shop-view,#shop-view .shop-view{padding-left:14px!important;padding-right:14px!important}#shop-view .shop-view-top,#shop-view .category-bar,#shop-view .su-shop-controls,#shop-view .shop-count,#shop-grid{width:100%!important;max-width:100%!important}}
 </style>
+
+<style id="su-polish-pass-2026">
+:root{--su-bg:#f5f9ff;--su-surface:#fff;--su-ink:#080b11;--su-muted:#8793a4;--su-line:#d7e3f2;--su-blue:#eaf2fc}
+/* Account cards: rounded playing-card rectangles, not pills. */
+.account-dashboard-card{border-radius:24px!important;min-height:112px!important;aspect-ratio:1.48/1!important;justify-content:center!important;padding:18px!important;background:#fff!important;border:1px solid var(--su-line)!important;box-shadow:0 8px 24px rgba(20,45,80,.045)!important}
+.account-dashboard-card span{font-size:clamp(14px,3.5vw,17px)!important;line-height:1.2!important;overflow-wrap:anywhere}
+.account-dashboard-card small{font-size:12px!important;line-height:1.4!important}
+#account-page,.account-page-head,#account-subpage{background:var(--su-bg)!important;color:var(--su-ink)!important}
+.account-page-head,.account-subpage-head{border-color:var(--su-line)!important}
+.account-page-head button,.account-subpage-head button,.account-subpage-action:not(.primary){background:#fff!important;color:var(--su-ink)!important;border:1px solid var(--su-line)!important;border-radius:999px!important}
+/* Compact drawer navigation. */
+.menu-nav-item{padding:10px 2px!important;font-size:clamp(21px,5.3vw,28px)!important;line-height:1!important;min-height:0!important}
+.menu-nav-links{gap:5px!important}
+#side-drawer{padding-top:0!important;padding-bottom:20px!important}
+#side-drawer .menu-nav-links{gap:5px!important}
+#side-drawer .drawer-header{padding-top:22px!important;padding-bottom:18px!important}
+#menu-overlay .drawer-socials{margin-top:20px!important;padding-top:16px!important}
+/* Dedicated About / Contact pages share the storefront palette. */
+#su-info-page{background:var(--su-bg)!important;color:var(--su-ink)!important;overscroll-behavior-y:contain;touch-action:pan-y}
+.su-info-page-head{background:var(--su-bg)!important;border-color:var(--su-line)!important}
+.su-info-page-head h2,.su-info-copy h3{color:var(--su-ink)!important}
+#su-info-page-back{background:#fff!important;color:var(--su-ink)!important;border:1px solid var(--su-line)!important;border-radius:999px!important}
+.su-info-copy .eyebrow,.su-info-copy p{color:#7d8999!important}
+.su-info-links a{background:#fff!important;color:var(--su-ink)!important;border:1px solid var(--su-line)!important;border-radius:16px!important;min-height:72px!important}
+/* Admin pages: unified clean surfaces and scrollable content. */
+#account-subpage,.account-subpage-body,.admin-route-body,.admin-editor-page{overflow:visible!important;max-height:none!important;touch-action:pan-y!important;overscroll-behavior-y:auto}
+.admin-route-head{position:sticky;top:0;z-index:5;background:var(--su-bg)!important;padding:10px 0!important;border-bottom:1px solid var(--su-line)!important}
+.admin-route-head span{color:var(--su-ink)!important}
+.admin-dashboard-grid>[data-admin-action],.admin-list-row,.collection-admin-card,.admin-stat,.admin-product-editor,.admin-ticket{background:#fff!important;color:var(--su-ink)!important;border:1px solid var(--su-line)!important;border-radius:18px!important;box-shadow:0 7px 22px rgba(20,45,80,.04)!important}
+.admin-list-row small,.admin-stat small,.account-subpage-note{color:#7d8999!important}
+.admin-product-editor{padding:18px!important;gap:13px!important}
+.admin-editor-page input,.admin-editor-page textarea,.admin-editor-page select,.admin-product-editor input,.admin-product-editor textarea,.admin-product-editor select{background:#fff!important;color:var(--su-ink)!important;border:1px solid var(--su-line)!important;border-radius:12px!important;padding:12px!important;max-width:100%;box-sizing:border-box}
+.account-subpage-action.primary{background:var(--su-ink)!important;color:#fff!important;border:1px solid var(--su-ink)!important;border-radius:999px!important}
+.visibility-switch{border-radius:999px!important}
+.su-admin-switch{display:inline-flex;align-items:center;gap:8px;min-width:76px;padding:5px 9px;border:1px solid var(--su-line);border-radius:999px;background:#edf2f8;color:#6f7b8b;font-size:10px;font-weight:900;cursor:pointer}.su-admin-switch span{width:17px;height:17px;border-radius:50%;background:#fff;border:1px solid #c8d5e5;box-shadow:0 1px 3px rgba(0,0,0,.12)}.su-admin-switch.is-on{background:#10151d;color:#fff;border-color:#10151d}.su-admin-switch.is-on span{background:#fff;border-color:#fff;order:2}.su-admin-switch b{font-size:9px;letter-spacing:.08em}
+/* Checkout: collapsible order summary and delivery choice cards. */
+.checkout-modal{background:var(--su-bg)!important;color:var(--su-ink)!important}
+.checkout-header{background:var(--su-bg)!important;border-color:var(--su-line)!important}
+.checkout-header h2{color:var(--su-ink)!important}
+.checkout-close{background:#fff!important;color:var(--su-ink)!important;border:1px solid var(--su-line)!important;border-radius:999px!important}
+.su-checkout-summary{background:#fff!important;border:1px solid var(--su-line)!important;border-radius:18px!important;padding:0!important;overflow:hidden}
+.su-summary-toggle{width:100%;display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:17px 18px;background:#fff;color:var(--su-ink);border:0;text-align:left;font-size:13px;font-weight:900;letter-spacing:.08em;cursor:pointer}
+.su-summary-toggle span:nth-child(2){font-size:16px;letter-spacing:0}
+.su-summary-chevron{font-size:20px;transition:transform .2s ease}
+.su-summary-toggle[aria-expanded="false"] .su-summary-chevron{transform:rotate(180deg)}
+.su-summary-content{padding:0 18px 18px;border-top:1px solid var(--su-line)}
+.su-summary-content[hidden]{display:none!important}
+.su-fulfilment-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
+.su-fulfilment-option{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 9px;text-align:left;padding:15px;border:1px solid var(--su-line);border-radius:16px;background:#fff;color:var(--su-ink);min-height:86px;cursor:pointer}
+.su-fulfilment-option>span{grid-row:1/3;font-size:24px;color:#68788e}
+.su-fulfilment-option strong{font-size:15px;letter-spacing:.04em}
+.su-fulfilment-option small{font-size:11px;color:#7d8999}
+.su-fulfilment-option.is-selected{border:2px solid var(--su-ink);background:var(--su-blue);box-shadow:0 0 0 2px rgba(8,11,17,.04)}
+.su-fulfilment-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.checkout-input,.checkout-textarea{background:#fff!important;color:var(--su-ink)!important;border:1px solid var(--su-line)!important;border-radius:12px!important;padding:13px!important}
+.checkout-submit{background:var(--su-ink)!important;color:#fff!important;border-radius:999px!important;min-height:54px}
+.checkout-delivery-disclaimer{background:var(--su-blue)!important;border:1px solid var(--su-line)!important;border-radius:14px!important}
+/* Reliable vertical page scrolling even when a gesture begins on an image/card. */
+html,body,#account-page,#account-subpage,#su-info-page,.admin-route-body,.admin-editor-page,#shop-view,#collection-view{overscroll-behavior-y:contain}
+#account-page,#account-subpage,#su-info-page,.admin-route-body,.admin-editor-page{touch-action:pan-y!important}
+#account-page img,.admin-route-body img,.admin-editor-page img,.su-info-copy img{touch-action:pan-y!important}
+@media(max-width:620px){.account-dashboard-card{aspect-ratio:1.35/1!important;min-height:100px!important;padding:14px!important;border-radius:20px!important}.menu-nav-item{padding:8px 2px!important;font-size:22px!important}.su-fulfilment-choice{gap:8px}.su-fulfilment-option{padding:12px;min-height:78px}}
+@media(prefers-reduced-motion:reduce){.su-summary-chevron{transition:none}}
+</style>
+
 </head>
 <body class="intro-active">
 
@@ -1265,8 +1330,8 @@ img,picture,.product-visual,.product-visual img,.catalog-card img,.collection-ca
     </div>
 
     <div class="menu-nav-item" id="menu-cart-btn"><span>404 BAG</span><span id="menu-cart-count">0</span></div>
-    <a class="menu-nav-item" href="#story" id="menu-about-link"><span>ABOUT</span><span>↗︎</span></a>
-    <a class="menu-nav-item" href="#contact" id="menu-contact-link"><span>CONTACT</span><span>↗︎</span></a>
+    <button class="menu-nav-item" type="button" id="menu-about-link"><span>ABOUT</span><span>↗︎</span></button>
+    <button class="menu-nav-item" type="button" id="menu-contact-link"><span>CONTACT</span><span>↗︎</span></button>
   </div>
 
   <div class="drawer-socials">
@@ -1356,9 +1421,13 @@ img,picture,.product-visual,.product-visual img,.catalog-card img,.collection-ca
           <label class="auth-label" for="checkout-phone">PHONE</label>
           <input id="checkout-phone" class="checkout-input" type="tel" required autocomplete="tel">
         </div>
-        <div class="checkout-field">
-          <label class="auth-label" for="checkout-fulfilment">HOW WOULD YOU LIKE TO RECEIVE YOUR ORDER?</label>
-          <select id="checkout-fulfilment" class="checkout-input" required>
+        <div class="checkout-field checkout-method-field">
+          <label class="auth-label">DELIVERY METHOD</label>
+          <div class="su-fulfilment-choice" role="group" aria-label="Choose delivery or pickup">
+            <button type="button" class="su-fulfilment-option" data-fulfilment-choice="delivery" aria-pressed="false"><span aria-hidden="true">↗</span><strong>SHIP</strong><small>Courier delivery</small></button>
+            <button type="button" class="su-fulfilment-option" data-fulfilment-choice="pickup" aria-pressed="false"><span aria-hidden="true">⌖</span><strong>PICKUP</strong><small>Collect your order</small></button>
+          </div>
+          <select id="checkout-fulfilment" class="checkout-input su-fulfilment-native" required>
             <option value="">SELECT AN OPTION</option>
             <option value="pickup">PICKUP</option>
             <option value="delivery">DELIVERY</option>
@@ -1369,8 +1438,8 @@ img,picture,.product-visual,.product-visual img,.catalog-card img,.collection-ca
           <select id="checkout-pickup-option" class="checkout-input">
             <option value="">SELECT PICKUP ARRANGEMENT</option>
             <option value="tasued-school-gate">TASUED CAMPUS / SCHOOL-GATE PICKUP</option>
-            <option value="park-pickup">PARK PICKUP</option>
-            <option value="agreed-meetup">AGREED MEET-UP LOCATION</option>
+            <option value="park-pickup">OTHER SCHOOL — PARK PICKUP</option>
+            <option value="agreed-meetup">OTHER AGREED COLLECTION POINT</option>
           </select>
           <small class="checkout-note">School-gate pickup is for customers at TASUED. Park pickup is for customers at other schools. We will contact you when your order is ready.</small>
         </div>
@@ -1403,11 +1472,13 @@ img,picture,.product-visual,.product-visual img,.catalog-card img,.collection-ca
         <div class="checkout-status" id="checkout-status" aria-live="polite"></div>
       </form>
 
-      <div class="checkout-summary">
-        <h3>ORDER SUMMARY</h3>
+      <div class="checkout-summary su-checkout-summary">
+        <button type="button" class="su-summary-toggle" id="su-summary-toggle" aria-expanded="true" aria-controls="su-summary-content"><span>ORDER SUMMARY</span><span id="su-summary-total-label">₦0</span><span class="su-summary-chevron">⌃</span></button>
+        <div id="su-summary-content" class="su-summary-content">
         <div id="checkout-summary-items"></div>
         <div id="checkout-summary-discount" class="checkout-summary-discount" style="display:none"><span>DISCOUNT</span><span id="checkout-summary-discount-value">-₦0</span></div><div class="checkout-summary-total" id="checkout-summary-total-row"><span>TOTAL</span><span id="checkout-summary-total">₦0</span></div>
         <p class="checkout-note">Account creation is optional. You can complete this checkout as a guest.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -2382,6 +2453,17 @@ img,picture,.product-visual,.product-visual img,.catalog-card img,.collection-ca
   const addressWrap=document.getElementById('checkout-address-wrap');
   function updateFulfilmentFields(){const mode=fulfilmentSelect?.value||'';if(pickupWrap)pickupWrap.hidden=mode!=='pickup';if(pickupSelect)pickupSelect.required=mode==='pickup';if(addressWrap){addressWrap.querySelector('label').textContent=mode==='pickup'?'PREFERRED MEET-UP / PARK LOCATION':'DELIVERY ADDRESS';}const address=document.getElementById('checkout-address');if(address)address.required=mode==='delivery'||(mode==='pickup'&&pickupSelect?.value!=='tasued-school-gate');}
   fulfilmentSelect?.addEventListener('change',updateFulfilmentFields);pickupSelect?.addEventListener('change',updateFulfilmentFields);
+  document.querySelectorAll('[data-fulfilment-choice]').forEach(button=>button.addEventListener('click',()=>{
+    const mode=button.dataset.fulfilmentChoice;
+    if(fulfilmentSelect){fulfilmentSelect.value=mode;fulfilmentSelect.dispatchEvent(new Event('change',{bubbles:true}));}
+    document.querySelectorAll('[data-fulfilment-choice]').forEach(option=>{const active=option===button;option.classList.toggle('is-selected',active);option.setAttribute('aria-pressed',String(active));});
+  }));
+  fulfilmentSelect?.addEventListener('change',()=>document.querySelectorAll('[data-fulfilment-choice]').forEach(option=>{const active=option.dataset.fulfilmentChoice===fulfilmentSelect.value;option.classList.toggle('is-selected',active);option.setAttribute('aria-pressed',String(active));}));
+  const summaryToggle=document.getElementById('su-summary-toggle'),summaryContent=document.getElementById('su-summary-content');
+  summaryToggle?.addEventListener('click',()=>{const expanded=summaryToggle.getAttribute('aria-expanded')==='true';summaryToggle.setAttribute('aria-expanded',String(!expanded));summaryContent.hidden=expanded;});
+  const summaryTotalObserver=new MutationObserver(()=>{const target=document.getElementById('su-summary-total-label'),total=document.getElementById('checkout-summary-total');if(target&&total)target.textContent=total.textContent;});
+  const summaryTotal=document.getElementById('checkout-summary-total');if(summaryTotal)summaryTotalObserver.observe(summaryTotal,{childList:true,characterData:true,subtree:true});
+
 
   async function openCheckout(){
     if(!cart.length){checkoutStatus.textContent='Your 404 Bag is empty.';return}
@@ -2962,16 +3044,18 @@ img,picture,.product-visual,.product-visual img,.catalog-card img,.collection-ca
   const infoContent=document.getElementById('su-info-page-content');
   const infoBack=document.getElementById('su-info-page-back');
   function closeInfo(){info?.classList.remove('open');info?.setAttribute('aria-hidden','true')}
+  const STAYUNKNOWN_WHATSAPP_NUMBER=''; // Add digits only, including country code, when ready.
+  function applyWhatsAppLink(root=document){const link=root.querySelector?.('#su-info-whatsapp')||root.querySelector?.('#stayunknown-whatsapp-link');if(!link)return;if(STAYUNKNOWN_WHATSAPP_NUMBER){link.href=`https://wa.me/${STAYUNKNOWN_WHATSAPP_NUMBER}`;link.removeAttribute('aria-disabled');link.querySelectorAll('span').forEach((n,i)=>{if(i===1)n.textContent='↗︎'});}else{link.href='#';link.setAttribute('aria-disabled','true');}}
   function openInfo(kind){
     if(!info||!infoTitle||!infoContent)return;
     const isAbout=kind==='about';
     infoTitle.textContent=isAbout?'ABOUT':'CONTACT';
     infoContent.innerHTML=isAbout
       ? `<div class="su-info-copy"><div class="eyebrow">The story</div><h3>BUILT<br>DIFFERENT.</h3><p>STAYUNKNOWN is a Nigerian streetwear label created around individuality, movement and quiet confidence.</p><p>From everyday casual pieces to sport-inspired silhouettes, every collection is designed to feel bold without trying too hard.</p></div>`
-      : `<div class="su-info-copy"><div class="eyebrow">Stay connected</div><h3>CONTACT</h3><div class="su-info-links"><a href="mailto:hello@stayunknown.com"><span>EMAIL</span><span>↗︎</span></a><a href="https://x.com/stayunknown404_?s=11" target="_blank" rel="noopener noreferrer"><span>X / TWITTER</span><span>↗︎</span></a><a href="https://www.tiktok.com/@stayunknown.404" target="_blank" rel="noopener noreferrer"><span>TIKTOK</span><span>↗︎</span></a></div></div>`;
-    info.classList.add('open');info.setAttribute('aria-hidden','false');window.scrollTo({top:0,behavior:'smooth'});
+      : `<div class="su-info-copy"><div class="eyebrow">Stay connected</div><h3>CONTACT</h3><div class="su-info-links"><a href="mailto:hello@stayunknown.com"><span>EMAIL</span><span>↗︎</span></a><a id="su-info-whatsapp" href="#" aria-disabled="true"><span>WHATSAPP</span><span>NUMBER COMING SOON</span></a><a href="https://x.com/stayunknown404_?s=11" target="_blank" rel="noopener noreferrer"><span>X / TWITTER</span><span>↗︎</span></a><a href="https://www.tiktok.com/@stayunknown.404" target="_blank" rel="noopener noreferrer"><span>TIKTOK</span><span>↗︎</span></a></div></div>`;
+    applyWhatsAppLink(infoContent);info.classList.add('open');info.setAttribute('aria-hidden','false');window.scrollTo({top:0,behavior:'smooth'});
   }
-  infoBack?.addEventListener('click',closeInfo);
+  applyWhatsAppLink();infoBack?.addEventListener('click',closeInfo);
   const about=document.getElementById('menu-about-link');
   const contact=document.getElementById('menu-contact-link');
   about?.addEventListener('click',e=>{e.preventDefault();window.closeDrawer?.();openInfo('about')});
@@ -3535,6 +3619,7 @@ onAuthStateChanged(auth, updateAccountUI);
           ${adminButton('SALES / ORDER OVERVIEW','overview')}
           ${adminButton('ORDERS & DELIVERY','orders')}
           ${adminButton('PROMO CODES','promos')}
+          ${adminButton('PRODUCT MANAGEMENT','products')}
           ${adminButton('INVENTORY / LOW STOCK','inventory')}
           ${adminButton('COLLECTIONS','collections')}
           ${adminButton('RESTOCK SUBSCRIPTIONS','restock')}
@@ -3546,6 +3631,7 @@ onAuthStateChanged(auth, updateAccountUI);
 
   async function openAdminSection(section, ticketId=null){
     const titles={
+      products:'PRODUCT MANAGEMENT',
       overview:'SALES / ORDER OVERVIEW',
       orders:'ORDERS & DELIVERY',
       promos:'PROMO CODES',
@@ -3555,11 +3641,12 @@ onAuthStateChanged(auth, updateAccountUI);
       support:'HELP & SUPPORT'
     };
     if(!titles[section])return;
-
+    const requestedAdminSection=section;
     const routeBody=renderAdminRouteShell(titles[section]);
 
     try{
       const {token}=await adminAuth();
+      if(section==='products')section='inventory';
 
       if(section==='overview'){
         const r=await fetch(`${BACKEND_URL}/api/admin/orders`,{headers:{Authorization:`Bearer ${token}`},cache:'no-store'});
@@ -3671,7 +3758,7 @@ onAuthStateChanged(auth, updateAccountUI);
             return `<div class="admin-list-row admin-promo-item">
               <div><strong>${esc(p.code)}</strong><small>${esc(p.type)} · ${esc(p.value)}${p.type==='percent'?'%':' NGN'} · ${esc(scope)} · ${active?'ACTIVE':'DISABLED'}</small></div>
               <div class="admin-promo-actions">
-                <button type="button" class="account-subpage-action" data-promo-toggle="${esc(p.code)}">${active?'DISABLE':'ENABLE'}</button>
+                <button type="button" class="su-admin-switch ${active?'is-on':'is-off'}" role="switch" aria-checked="${active}" aria-label="${active?'Disable':'Enable'} promo ${esc(p.code)}" data-promo-toggle="${esc(p.code)}"><span></span><b>${active?'ON':'OFF'}</b></button>
                 <button type="button" class="account-subpage-action danger" data-promo-delete="${esc(p.code)}">DELETE</button>
               </div>
             </div>`;
@@ -3683,7 +3770,7 @@ onAuthStateChanged(auth, updateAccountUI);
             try{
               const rr=await fetch(`${BACKEND_URL}/api/admin/promos/${encodeURIComponent(code)}`,{
                 method:'PATCH',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},
-                body:JSON.stringify({active:btn.textContent.trim()==='ENABLE'})
+                body:JSON.stringify({active:btn.classList.contains('is-off')})
               });
               const dd=await rr.json();
               if(!rr.ok)throw new Error(dd.error||'Unable to update promo.');
@@ -3813,15 +3900,17 @@ onAuthStateChanged(auth, updateAccountUI);
             <div id="admin-product-message" class="account-subpage-note"></div>
           </div>`;
           const productRows=items.map(p=>{const stock=Number(p.stock);const threshold=Number(p.lowStockThreshold??3);const status=!Number.isFinite(stock)?'NOT SET':stock<=0?'SOLD OUT':stock<=threshold?`${stock} LEFT`:'OK';const statusClass=!Number.isFinite(stock)?'delivered':stock<=threshold?'processing':'delivered';return `<button type="button" class="admin-list-row admin-inventory-clickable" data-open-product="${esc(p.id)}"><div style="flex:1"><strong>${esc(p.name)}</strong><small>${esc(p.collection||p.category||'')} · ₦${Number(p.price||0).toLocaleString('en-NG')} · STOCK ${Number.isFinite(stock)?stock:'NOT SET'}${p.hidden?' · HIDDEN':''}</small></div><span class="order-status ${statusClass}">${status}</span><span class="inventory-chevron">›</span></button>`}).join('');
-          const productList=items.length?`<div class="admin-list" style="margin-top:14px">${productRows}</div>`:'<div class="account-subpage-empty">NO PRODUCTS.</div>';
+          const visibleProductRows=requestedAdminSection==='inventory'?items.filter(p=>Number(p.stock)<=Number(p.lowStockThreshold??3)):items;
+          const visibleRowsHtml=visibleProductRows.map(p=>{const stock=Number(p.stock),threshold=Number(p.lowStockThreshold??3),status=stock<=0?'SOLD OUT':stock<=threshold?`${stock} LEFT`:'OK';return `<button type="button" class="admin-list-row admin-inventory-clickable" data-open-product="${esc(p.id)}"><div style="flex:1"><strong>${esc(p.name)}</strong><small>${esc(p.collection||p.category||'')} · ₦${Number(p.price||0).toLocaleString('en-NG')} · STOCK ${Number.isFinite(stock)?stock:'NOT SET'}</small></div><span class="order-status ${stock<=threshold?'processing':'delivered'}">${status}</span><span class="inventory-chevron">›</span></button>`}).join('');
+          const productList=visibleProductRows.length?`<div class="admin-list" style="margin-top:14px">${visibleRowsHtml}</div>`:(requestedAdminSection==='inventory'?'<div class="account-subpage-empty">NO LOW-STOCK PRODUCTS RIGHT NOW.</div>':'<div class="account-subpage-empty">NO PRODUCTS.</div>');
           const collectionRows=collections.map(c=>{const count=items.filter(p=>String(p.collection||'').toLowerCase()===String(c.name||'').toLowerCase()).length;return `<button type="button" class="collection-admin-card admin-inventory-clickable" data-open-collection="${esc(c.id)}"><div class="collection-admin-thumb">${c.image?`<img src="${esc(c.image)}" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">`:`<div style="height:100%;display:grid;place-items:center;font-weight:900">404</div>`}</div><div><strong>${esc(c.name)}</strong><small>${count} PRODUCT${count===1?'':'S'} · ${c.hidden?'HIDDEN':'VISIBLE'}${c.limited?' · LIMITED':''}</small><small>${esc(c.description||'')}</small></div><span class="inventory-chevron">›</span></button>`}).join('');
           const collectionForm=(c={})=>`<div class="admin-product-editor" style="display:grid;gap:10px;margin-top:16px;padding:16px;border:1px solid #252525;background:#111"><strong>${editingCollectionId?'EDIT COLLECTION':'CREATE COLLECTION'}</strong><input id="admin-collection-name" class="checkout-input" placeholder="Collection name e.g. Summer Drops" value="${esc(c.name||'')}"><label><input id="admin-collection-limited" type="checkbox" ${c.limited?'checked':''}> LIMITED COLLECTION — products in this collection show a LIMITED tag</label><input id="admin-collection-image" class="checkout-input" type="text" inputmode="url" placeholder="Collection artwork image URL (optional)" value="${esc(c.image||'')}"/><input id="admin-collection-image-file" class="checkout-input" type="file" accept="image/*"><textarea id="admin-collection-description" class="checkout-input" rows="3" placeholder="Short collection description">${esc(c.description||'')}</textarea><input id="admin-collection-order" class="checkout-input" type="number" min="0" step="1" placeholder="Display order" value="${c.order??0}"><div class="collection-product-picker">${items.map(p=>`<label><input type="checkbox" value="${esc(p.id)}" ${Array.isArray(c.productIds)&&c.productIds.map(String).includes(String(p.id))||String(p.collection||'').toLowerCase()===String(c.name||'').toLowerCase()?'checked':''}> ${esc(p.name)}</label>`).join('')}</div>${editingCollectionId?`<div class="admin-visibility-row"><span><strong>${c.hidden?'HIDDEN FROM STORE':'VISIBLE IN STORE'}</strong><small>${c.hidden?'Customers cannot see this collection.':'Customers can see this collection.'}</small></span><button type="button" class="visibility-switch ${c.hidden?'is-off':''}" id="admin-collection-visibility" aria-label="${c.hidden?'Restore collection to store':'Hide collection from store'}"><span></span></button></div>`:''}<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="account-subpage-action primary" id="admin-collection-save">${editingCollectionId?'SAVE CHANGES':'CREATE COLLECTION'}</button><button type="button" class="account-subpage-action" id="admin-collection-cancel">CANCEL</button>${editingCollectionId?`<button type="button" class="account-subpage-action danger" id="admin-collection-delete">DELETE PERMANENTLY</button>`:''}</div><div id="admin-collection-message" class="account-subpage-note"></div></div>`;
-          routeBody.innerHTML=`<p class="account-subpage-note">PRODUCT INVENTORY AND LOW-STOCK MANAGEMENT. COLLECTION MANAGEMENT HAS ITS OWN ADMIN PAGE.</p><div style="margin-top:14px"><div class="admin-stat-grid"><div class="admin-stat"><small>TOTAL PRODUCTS</small><strong>${items.filter(p=>!p.hidden).length}</strong></div><div class="admin-stat"><small>LOW STOCK</small><strong>${items.filter(p=>!p.hidden&&Number.isFinite(Number(p.stock))&&Number(p.stock)<=Number(p.lowStockThreshold??3)).length}</strong></div></div><button type="button" class="account-subpage-action primary" id="admin-new-product">+ ADD NEW PRODUCT</button>${productList}</div>`;
+          routeBody.innerHTML=requestedAdminSection==='inventory'?`<p class="account-subpage-note">MONITOR STOCK LEVELS AND PRODUCTS THAT NEED RESTOCKING.</p><div class="admin-stat-grid"><div class="admin-stat"><small>TOTAL PRODUCTS</small><strong>${items.filter(p=>!p.hidden).length}</strong></div><div class="admin-stat"><small>LOW STOCK</small><strong>${items.filter(p=>!p.hidden&&Number.isFinite(Number(p.stock))&&Number(p.stock)<=Number(p.lowStockThreshold??3)).length}</strong></div></div>${productList}`:`<p class="account-subpage-note">CREATE NEW PRODUCTS AND EDIT YOUR EXISTING STAYUNKNOWN CATALOGUE.</p><button type="button" class="account-subpage-action primary" id="admin-new-product">+ CREATE PRODUCT</button>${productList}`;
           document.getElementById('inventory-products-tab')?.addEventListener('click',()=>{inventoryMode='products';renderManager()});
           document.getElementById('inventory-collections-tab')?.addEventListener('click',()=>{inventoryMode='collections';renderManager()});
           const openProductEditor=async(p=null)=>{
             editingId=p?.id?String(p.id):null;
-            const editorBody=renderAdminRouteShell(editingId?'EDIT PRODUCT':'ADD NEW PRODUCT','<div class="account-subpage-empty">LOADING…</div>',()=>openAdminSection('inventory'),'← INVENTORY');
+            const editorBody=renderAdminRouteShell(editingId?'EDIT PRODUCT':'ADD NEW PRODUCT','<div class="account-subpage-empty">LOADING…</div>',()=>openAdminSection(requestedAdminSection==='products'?'products':'inventory'),requestedAdminSection==='products'?'← PRODUCT MANAGEMENT':'← INVENTORY');
             editorBody.innerHTML=`<div class="admin-editor-page">${form(p||{})}</div>`;
             bindForm(p||{});
           };
@@ -3829,7 +3918,7 @@ onAuthStateChanged(auth, updateAccountUI);
           routeBody.querySelectorAll('[data-open-product]').forEach(b=>b.addEventListener('click',()=>{const p=items.find(x=>String(x.id)===String(b.dataset.openProduct));if(p)openProductEditor(p);}));
           const openCollectionEditor=async(c=null)=>{
             editingCollectionId=c?.id?String(c.id):null;
-            const editorBody=renderAdminRouteShell(editingCollectionId?'EDIT COLLECTION':'CREATE COLLECTION','<div class="account-subpage-empty">LOADING…</div>',()=>openAdminSection('inventory'),'← INVENTORY');
+            const editorBody=renderAdminRouteShell(editingCollectionId?'EDIT COLLECTION':'CREATE COLLECTION','<div class="account-subpage-empty">LOADING…</div>',()=>openAdminSection(requestedAdminSection==='products'?'products':'inventory'),requestedAdminSection==='products'?'← PRODUCT MANAGEMENT':'← INVENTORY');
             editorBody.innerHTML=`<div class="admin-editor-page">${collectionForm(c||{})}</div>`;
             bindCollectionForm(normalizeStayUnknownCollection(c||{}));
           };
@@ -3843,16 +3932,16 @@ onAuthStateChanged(auth, updateAccountUI);
             showDetailPreview();[...imageInputs,document.getElementById('admin-product-name'),document.getElementById('admin-product-price')].forEach(el=>el?.addEventListener('input',showDetailPreview));
             const processImage=async(file,input)=>{if(!file)return;try{const src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=reject;reader.readAsDataURL(file)});const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src});const max=1200,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);input.value=canvas.toDataURL('image/jpeg',.78);showDetailPreview()}catch(e){alert('Unable to process that image.')}};
             for(let i=1;i<=12;i++){const file=document.getElementById(`admin-product-image-file-${i}`),input=document.getElementById(`admin-product-image-${i}`);file?.addEventListener('change',()=>processImage(file.files?.[0],input));}
-            document.getElementById('admin-product-visibility')?.addEventListener('click',async()=>{const button=document.getElementById('admin-product-visibility');button.disabled=true;try{const rr=await fetch(`${BACKEND_URL}/api/admin/products/${encodeURIComponent(editingId)}`,{method:'PATCH',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({hidden:!Boolean(currentProduct.hidden)})});const dd=await rr.json();if(!rr.ok)throw new Error(dd.error||'Unable to update product visibility.');await window.loadStayUnknownCatalog?.();await openAdminSection('inventory')}catch(e){alert(e.message||'Unable to update product visibility.');button.disabled=false}});
-            document.getElementById('admin-product-delete')?.addEventListener('click',async()=>{if(!confirm(`Are you sure you want to permanently delete “${currentProduct.name||'this product'}”? This cannot be undone.`))return;const button=document.getElementById('admin-product-delete');button.disabled=true;try{const rr=await fetch(`${BACKEND_URL}/api/admin/products/${encodeURIComponent(editingId)}`,{method:'DELETE',headers:{Authorization:`Bearer ${token}`}});const dd=await rr.json();if(!rr.ok)throw new Error(dd.error||'Unable to permanently delete product.');await window.loadStayUnknownCatalog?.();await openAdminSection('inventory')}catch(e){alert(e.message||'Unable to permanently delete product.');button.disabled=false}});
-            document.getElementById('admin-product-save')?.addEventListener('click',async()=>{const btn=document.getElementById('admin-product-save'),msg=document.getElementById('admin-product-message');btn.disabled=true;const payload={id:(document.getElementById('admin-product-id').value.trim()||`product-${Date.now()}-${Math.random().toString(36).slice(2,8)}`),name:document.getElementById('admin-product-name').value.trim(),price:Number(document.getElementById('admin-product-price').value),images:Array.from({length:12},(_,i)=>document.getElementById(`admin-product-image-${i+1}`)?.value.trim()||'').filter(Boolean).slice(0,12),image:document.getElementById('admin-product-image-1').value.trim(),image2:document.getElementById('admin-product-image-2').value.trim(),description:document.getElementById('admin-product-description').value.trim(),category:document.getElementById('admin-product-category').value.trim(),collection:document.getElementById('admin-product-collection').value.trim(),stock:Math.max(0,Number(document.getElementById('admin-product-stock').value||0)),lowStockThreshold:Math.max(0,Number(document.getElementById('admin-product-low').value||3)),sizes:document.getElementById('admin-product-sizes').value.split(',').map(v=>v.trim()).filter(Boolean),colors:document.getElementById('admin-product-colors').value.split(',').map(v=>v.trim()).filter(Boolean),tags:document.getElementById('admin-product-tags').value.trim(),drop:document.getElementById('admin-product-drop').checked,comingSoon:document.getElementById('admin-product-coming').checked,hidden:Boolean(currentProduct.hidden)};try{if(!payload.name||!payload.category||!Number.isFinite(payload.price)||payload.price<0)throw new Error('Enter a product name, category and valid price.');const url=editingId?`${BACKEND_URL}/api/admin/products/${encodeURIComponent(editingId)}`:`${BACKEND_URL}/api/admin/products`;const rr=await fetch(url,{method:editingId?'PATCH':'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(payload)});const dd=await rr.json();if(!rr.ok)throw new Error(dd.error||'Unable to save product.');await window.loadStayUnknownCatalog?.();await openAdminSection('inventory')}catch(err){msg.textContent=err.message||'Unable to save product.'}finally{btn.disabled=false}});
+            document.getElementById('admin-product-visibility')?.addEventListener('click',async()=>{const button=document.getElementById('admin-product-visibility');button.disabled=true;try{const rr=await fetch(`${BACKEND_URL}/api/admin/products/${encodeURIComponent(editingId)}`,{method:'PATCH',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({hidden:!Boolean(currentProduct.hidden)})});const dd=await rr.json();if(!rr.ok)throw new Error(dd.error||'Unable to update product visibility.');await window.loadStayUnknownCatalog?.();await openAdminSection(requestedAdminSection==='products'?'products':'inventory')}catch(e){alert(e.message||'Unable to update product visibility.');button.disabled=false}});
+            document.getElementById('admin-product-delete')?.addEventListener('click',async()=>{if(!confirm(`Are you sure you want to permanently delete “${currentProduct.name||'this product'}”? This cannot be undone.`))return;const button=document.getElementById('admin-product-delete');button.disabled=true;try{const rr=await fetch(`${BACKEND_URL}/api/admin/products/${encodeURIComponent(editingId)}`,{method:'DELETE',headers:{Authorization:`Bearer ${token}`}});const dd=await rr.json();if(!rr.ok)throw new Error(dd.error||'Unable to permanently delete product.');await window.loadStayUnknownCatalog?.();await openAdminSection(requestedAdminSection==='products'?'products':'inventory')}catch(e){alert(e.message||'Unable to permanently delete product.');button.disabled=false}});
+            document.getElementById('admin-product-save')?.addEventListener('click',async()=>{const btn=document.getElementById('admin-product-save'),msg=document.getElementById('admin-product-message');btn.disabled=true;const payload={id:(document.getElementById('admin-product-id').value.trim()||`product-${Date.now()}-${Math.random().toString(36).slice(2,8)}`),name:document.getElementById('admin-product-name').value.trim(),price:Number(document.getElementById('admin-product-price').value),images:Array.from({length:12},(_,i)=>document.getElementById(`admin-product-image-${i+1}`)?.value.trim()||'').filter(Boolean).slice(0,12),image:document.getElementById('admin-product-image-1').value.trim(),image2:document.getElementById('admin-product-image-2').value.trim(),description:document.getElementById('admin-product-description').value.trim(),category:document.getElementById('admin-product-category').value.trim(),collection:document.getElementById('admin-product-collection').value.trim(),stock:Math.max(0,Number(document.getElementById('admin-product-stock').value||0)),lowStockThreshold:Math.max(0,Number(document.getElementById('admin-product-low').value||3)),sizes:document.getElementById('admin-product-sizes').value.split(',').map(v=>v.trim()).filter(Boolean),colors:document.getElementById('admin-product-colors').value.split(',').map(v=>v.trim()).filter(Boolean),tags:document.getElementById('admin-product-tags').value.trim(),drop:document.getElementById('admin-product-drop').checked,comingSoon:document.getElementById('admin-product-coming').checked,hidden:Boolean(currentProduct.hidden)};try{if(!payload.name||!payload.category||!Number.isFinite(payload.price)||payload.price<0)throw new Error('Enter a product name, category and valid price.');const url=editingId?`${BACKEND_URL}/api/admin/products/${encodeURIComponent(editingId)}`:`${BACKEND_URL}/api/admin/products`;const rr=await fetch(url,{method:editingId?'PATCH':'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(payload)});const dd=await rr.json();if(!rr.ok)throw new Error(dd.error||'Unable to save product.');await window.loadStayUnknownCatalog?.();await openAdminSection(requestedAdminSection==='products'?'products':'inventory')}catch(err){msg.textContent=err.message||'Unable to save product.'}finally{btn.disabled=false}});
           }
           function bindCollectionForm(currentCollection={}){
             document.getElementById('admin-collection-cancel')?.addEventListener('click',()=>openAdminSection('inventory'));
             const file=document.getElementById('admin-collection-image-file'),input=document.getElementById('admin-collection-image');file?.addEventListener('change',async()=>{const f=file.files?.[0];if(!f)return;try{const src=await new Promise((resolve,reject)=>{const rd=new FileReader();rd.onload=()=>resolve(String(rd.result||''));rd.onerror=reject;rd.readAsDataURL(f)});const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src});const max=1600,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);input.value=canvas.toDataURL('image/jpeg',.8)}catch(e){file.value='';alert('Unable to process that image.')}});
-            document.getElementById('admin-collection-visibility')?.addEventListener('click',async()=>{const button=document.getElementById('admin-collection-visibility');button.disabled=true;try{const rr=await fetch(`${BACKEND_URL}/api/admin/collections/${encodeURIComponent(editingCollectionId)}`,{method:'PATCH',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({hidden:!Boolean(currentCollection.hidden)})});const dd=await rr.json();if(!rr.ok)throw new Error(dd.error||'Unable to update collection visibility.');await window.loadStayUnknownCollections?.();await openAdminSection('inventory')}catch(e){alert(e.message||'Unable to update collection visibility.');button.disabled=false}});
-            document.getElementById('admin-collection-delete')?.addEventListener('click',async()=>{if(!confirm(`Are you sure you want to permanently delete “${currentCollection.name||'this collection'}”? Products will remain in the store but will be removed from this collection.`))return;const button=document.getElementById('admin-collection-delete');button.disabled=true;try{const rr=await fetch(`${BACKEND_URL}/api/admin/collections/${encodeURIComponent(editingCollectionId)}`,{method:'DELETE',headers:{Authorization:`Bearer ${token}`}});const dd=await rr.json();if(!rr.ok)throw new Error(dd.error||'Unable to permanently delete collection.');await window.loadStayUnknownCatalog?.();await window.loadStayUnknownCollections?.();await openAdminSection('inventory')}catch(e){alert(e.message||'Unable to permanently delete collection.');button.disabled=false}});
-            document.getElementById('admin-collection-save')?.addEventListener('click',async()=>{const btn=document.getElementById('admin-collection-save'),msg=document.getElementById('admin-collection-message');btn.disabled=true;try{const name=document.getElementById('admin-collection-name').value.trim();if(!name)throw new Error('Collection name is required.');const selected=[...document.querySelectorAll('.collection-product-picker input:checked')].map(x=>x.value);const payload={name,limited:document.getElementById('admin-collection-limited').checked,image:document.getElementById('admin-collection-image').value.trim(),description:document.getElementById('admin-collection-description').value.trim(),order:Number(document.getElementById('admin-collection-order').value||0),productIds:selected,hidden:Boolean(c?.hidden)};const url=editingCollectionId?`${BACKEND_URL}/api/admin/collections/${encodeURIComponent(editingCollectionId)}`:`${BACKEND_URL}/api/admin/collections`;const rr=await fetch(url,{method:editingCollectionId?'PATCH':'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(payload)});const dd=await rr.json();if(!rr.ok)throw new Error(dd.error||'Unable to save collection.');try{await window.loadStayUnknownCollections?.()}catch(_){}await openAdminSection('inventory')}catch(e){msg.textContent=e.message||'Unable to save collection.'}finally{btn.disabled=false}});
+            document.getElementById('admin-collection-visibility')?.addEventListener('click',async()=>{const button=document.getElementById('admin-collection-visibility');button.disabled=true;try{const rr=await fetch(`${BACKEND_URL}/api/admin/collections/${encodeURIComponent(editingCollectionId)}`,{method:'PATCH',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({hidden:!Boolean(currentCollection.hidden)})});const dd=await rr.json();if(!rr.ok)throw new Error(dd.error||'Unable to update collection visibility.');await window.loadStayUnknownCollections?.();await openAdminSection(requestedAdminSection==='products'?'products':'inventory')}catch(e){alert(e.message||'Unable to update collection visibility.');button.disabled=false}});
+            document.getElementById('admin-collection-delete')?.addEventListener('click',async()=>{if(!confirm(`Are you sure you want to permanently delete “${currentCollection.name||'this collection'}”? Products will remain in the store but will be removed from this collection.`))return;const button=document.getElementById('admin-collection-delete');button.disabled=true;try{const rr=await fetch(`${BACKEND_URL}/api/admin/collections/${encodeURIComponent(editingCollectionId)}`,{method:'DELETE',headers:{Authorization:`Bearer ${token}`}});const dd=await rr.json();if(!rr.ok)throw new Error(dd.error||'Unable to permanently delete collection.');await window.loadStayUnknownCatalog?.();await window.loadStayUnknownCollections?.();await openAdminSection(requestedAdminSection==='products'?'products':'inventory')}catch(e){alert(e.message||'Unable to permanently delete collection.');button.disabled=false}});
+            document.getElementById('admin-collection-save')?.addEventListener('click',async()=>{const btn=document.getElementById('admin-collection-save'),msg=document.getElementById('admin-collection-message');btn.disabled=true;try{const name=document.getElementById('admin-collection-name').value.trim();if(!name)throw new Error('Collection name is required.');const selected=[...document.querySelectorAll('.collection-product-picker input:checked')].map(x=>x.value);const payload={name,limited:document.getElementById('admin-collection-limited').checked,image:document.getElementById('admin-collection-image').value.trim(),description:document.getElementById('admin-collection-description').value.trim(),order:Number(document.getElementById('admin-collection-order').value||0),productIds:selected,hidden:Boolean(c?.hidden)};const url=editingCollectionId?`${BACKEND_URL}/api/admin/collections/${encodeURIComponent(editingCollectionId)}`:`${BACKEND_URL}/api/admin/collections`;const rr=await fetch(url,{method:editingCollectionId?'PATCH':'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(payload)});const dd=await rr.json();if(!rr.ok)throw new Error(dd.error||'Unable to save collection.');try{await window.loadStayUnknownCollections?.()}catch(_){}await openAdminSection(requestedAdminSection==='products'?'products':'inventory')}catch(e){msg.textContent=e.message||'Unable to save collection.'}finally{btn.disabled=false}});
           }
         };
         await renderManager();
